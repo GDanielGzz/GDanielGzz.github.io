@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daniel González — Computational Biologist & AI/ML Engineer</title>
+<title>Daniel González | Computational Biologist & AI/ML Engineer</title>
 <meta name="description" content="Postdoctoral researcher at Tec de Monterrey × DTU. Computational biology, machine learning, and the tools that ship.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -192,7 +192,7 @@
     font-size: 0.97rem;
   }
   .now li::before {
-    content: "—";
+    content: "–";
     color: var(--soft);
     margin-right: 0.6em;
   }
@@ -258,14 +258,14 @@
 <header class="hero">
   <p class="eyebrow">Daniel González</p>
   <h1>Computational Biologist &amp; AI/ML Engineer</h1>
-  <p class="tagline">Postdoc at Tec de Monterrey × DTU BRIGHT through Dec 2026 — open to what comes next.</p>
+  <p class="tagline">Postdoc at Tec de Monterrey × DTU BRIGHT until January 2027, looking for what comes next.</p>
   <p class="summary">
-    Ph.D. bioinformatician with parallel training in software engineering and an M.Sc. in AI &amp; Data Science.
-    I train models and — more to the point — build the evaluations that decide whether they actually work:
-    cluster-aware splits, bootstrap confidence intervals, head-to-head against reproduced baselines, and
-    negative results reported rather than buried. I have twice published benchmarks where my own model lost.
-    I also ship the tools, from a multi-organism CRISPR designer to a Spanish-language appraisal app in
-    production use with practising appraisers in Monterrey.
+    Ph.D. (University of Tokyo), with a B.Sc. in software engineering and an M.Sc. in AI &amp; Data Science.
+    I build machine-learning models for biological data and the evaluations that test them: cluster-aware
+    splits, bootstrap confidence intervals, comparisons against baselines I reproduce first, and negative
+    results written up like any other result. Twice I have published a benchmark where my own model lost.
+    I also build working software, from a multi-organism CRISPR designer to a Spanish-language appraisal app
+    used by real-estate appraisers in Monterrey.
   </p>
   <p class="contact">
     Monterrey, Mexico
@@ -284,10 +284,10 @@
   <article class="project">
     <header>
       <h3>bio-ml-eval-protocols</h3>
-      <p class="lead">An opinionated, runnable standard for evaluating biological ML without lying to yourself — three documents, plus a Python package that enforces them.</p>
+      <p class="lead">A checklist and a Python package for evaluating machine-learning models on biological data.</p>
     </header>
     <p class="result">
-      A written standard saying <em>use cluster-aware splits</em> is a claim; a function that refuses to hand you a leaking split is a dependency. <code>bioeval</code> ships group-aware splitting, split leakage auditing, cluster-aware percentile/BCa bootstrap intervals, and paired head-to-head tests that report a tie as a tie. <code>66 tests</code>, CI on Python 3.10–3.12. The flagship demo reproduces homology leakage from scratch in ten seconds with no data download: same data, same model, same metric, <code>+11.8 AUC</code> of pure inflation — and an error bar five times too narrow.
+      <code>bioeval</code> provides group-aware splitting, leakage audits, cluster-aware percentile/BCa bootstrap intervals and paired comparisons that report a tie as a tie. <code>66 tests</code>, CI on Python 3.10–3.12. The demo reproduces homology leakage in about ten seconds with no download: on the same data and model, the leaking split scores <code>+11.8 AUC</code> higher and reports an error bar five times too narrow.
     </p>
     <p class="stack">
       <span class="chip">Python</span>
@@ -309,7 +309,7 @@
       <p class="lead">Antimicrobial peptide discriminator on cluster-aware splits, plus a multi-label activity head and a discriminator-in-the-loop mutant designer.</p>
     </header>
     <p class="result">
-      ESM2-650M frozen + MLP head: AUC <code>0.919 [0.906–0.931]</code>, MCC <code>0.697 [0.667–0.730]</code> — beats XGBoost over 428 engineered features by <code>+5.5 AUC</code> with non-overlapping 95% bootstrap CIs. mmseqs2 clustering at 40% identity for the splits; no test-set iteration.
+      ESM2-650M frozen + MLP head: AUC <code>0.919 [0.906–0.931]</code>, MCC <code>0.697 [0.667–0.730]</code>, which beats XGBoost on 428 engineered features by <code>+5.5 AUC</code> with non-overlapping 95% bootstrap CIs. mmseqs2 clustering at 40% identity for the splits; no test-set iteration.
     </p>
     <p class="stack">
       <span class="chip">Python</span>
@@ -332,7 +332,7 @@
       <p class="lead">Trained CRISPR-Cas9 efficiency models head-to-head against the published Rule Set 2 baseline on mammalian and bacterial corpora.</p>
     </header>
     <p class="result">
-      Transformer <em>ties</em> xgboost on Doench 2016 mammalian (<code>ρ 0.420 vs 0.459</code>, overlapping CIs); xgboost wins <em>cleanly</em> on crisprHAL E. coli (<code>ρ 0.626 vs 0.544</code>, non-overlapping CIs, 33,743 sgRNAs). Cross-kingdom transfer learning didn't transfer. Negative results reported honestly.
+      Transformer <em>ties</em> xgboost on Doench 2016 mammalian (<code>ρ 0.420 vs 0.459</code>, overlapping CIs); xgboost wins on crisprHAL E. coli (<code>ρ 0.626 vs 0.544</code>, non-overlapping CIs, 33,743 sgRNAs). Cross-kingdom transfer learning gave no improvement. Written up as a negative result.
     </p>
     <p class="stack">
       <span class="chip">Python</span>
@@ -355,7 +355,7 @@
       <p class="lead">Predicts which genes mutate under adaptive laboratory evolution, by fusing genome-scale-model flux features with protein language-model embeddings.</p>
     </header>
     <p class="result">
-      Trained on five real ALEdb <em>E. coli</em> selections (86 convergent positives) with leakage-free cluster-aware cross-validation. The flux + ESM2 fusion beats flux-only features in <code>73%</code> of random seeds — reported as the seed distribution rather than the single favourable run, because one lucky seed is not a result.
+      Trained on five real ALEdb <em>E. coli</em> selections (86 convergent positives) with leakage-free cluster-aware cross-validation. The flux + ESM2 fusion beats flux-only features in <code>73%</code> of random seeds; the report shows results across all seeds.
     </p>
     <p class="stack">
       <span class="chip">Python</span>
@@ -430,7 +430,7 @@
       <p class="lead">Local web app for biomedical literature review: PDF + arXiv ingestion, FAISS vector index, evidence-matrix extraction, contradiction detection, hypothesis generation.</p>
     </header>
     <p class="result">
-      Automatic study-quality scoring against the appropriate reporting checklist by study design — <em>CONSORT</em> (14 items, RCTs), <em>STROBE</em> (18 items, observational), <em>PRISMA</em> (15 items, systematic reviews). 14 routers, 22 services, 846 LOC of test coverage.
+      Automatic study-quality scoring against the appropriate reporting checklist by study design: <em>CONSORT</em> (14 items, RCTs), <em>STROBE</em> (18 items, observational), <em>PRISMA</em> (15 items, systematic reviews). 14 routers, 22 services, 846 LOC of test coverage.
     </p>
     <p class="stack">
       <span class="chip">Python</span>
@@ -460,7 +460,7 @@
   </article>
 
   <p class="other-work">
-    Also active: <strong>Call of Cthulhu LLM Keeper</strong> — full-stack LLM TTRPG game master with multi-provider streaming, prompt caching, and prompt-injection defense; <strong>AI companion stack</strong> — multi-surface AI companion ecosystem (Electron + Unity VRM + Discord); <strong>bioreactor_lab</strong> — gamified bioprocess engineering simulator built on the Nejayote engine.
+    Also active: <strong>Call of Cthulhu LLM Keeper</strong>: full-stack LLM TTRPG game master with multi-provider streaming, prompt caching, and prompt-injection defense; <strong>AI companion stack</strong>: multi-surface AI companion ecosystem (Electron + Unity VRM + Discord); <strong>bioreactor_lab</strong>: gamified bioprocess engineering simulator built on the Nejayote engine.
   </p>
 </section>
 
@@ -469,38 +469,38 @@
 
   <p class="pub">
     <em>Cross-scale modelling and adaptive laboratory evolution converge on menaquinone biosynthesis as a thermal-stability bottleneck for recombinant protein production in</em> Bacillus subtilis.
-    — <strong>González D</strong>, Gutiérrez-Uribe JA.
+    <strong>González D</strong>, Gutiérrez-Uribe JA.
     Lead author; manuscript in preparation (2026). Tec de Monterrey × DTU BRIGHT.
   </p>
 
   <p class="pub">
     <em>Sustainable single-cell protein production from agro-industrial side streams: bioprocessing strategies, economic considerations, and circular-economy integration.</em>
-    — Chavarria-Quicaño E, <strong>González-Lozano GD</strong>, Franco-Morgado M, Gutiérrez-Uribe JA.
+    Chavarria-Quicaño E, <strong>González-Lozano GD</strong>, Franco-Morgado M, Gutiérrez-Uribe JA.
     Review article, in review (2026).
   </p>
 
   <p class="pub">
     <em>Toward sustainable single-cell protein: Biological limitations and market trends.</em>
-    — <strong>González Lozano GD</strong>, Rosales Toral FL, Franco-Morgado M, Yang L, Gutiérrez-Uribe JA.
+    <strong>González Lozano GD</strong>, Rosales Toral FL, Franco-Morgado M, Yang L, Gutiérrez-Uribe JA.
     Review article, in review (2026). Tec de Monterrey × DTU BRIGHT.
   </p>
 
   <p class="pub">
     <a href="https://doi.org/10.1186/s12284-023-00654-z"><em>Novel QTL for lateral root density and length improve phosphorus uptake in rice (Oryza sativa L.).</em></a>
-    — Dinh LT, Ueda Y, <strong>González D</strong>, Pariasca Tanaka J, Takanashi H, Wissuwa M.
+    Dinh LT, Ueda Y, <strong>González D</strong>, Pariasca Tanaka J, Takanashi H, Wissuwa M.
     <em>Rice</em> 16:37 (2023).
   </p>
 
   <p class="pub">
     <a href="https://doi.org/10.3389/fpls.2021.641835"><em>Cost-benefit analysis of the upland-rice root architecture in relation to phosphate: 3D simulations highlight the importance of S-type lateral roots for reducing the pay-off time.</em></a>
-    — <strong>González D</strong>, Postma J, Wissuwa M.
+    <strong>González D</strong>, Postma J, Wissuwa M.
     <em>Frontiers in Plant Science</em> 12:641835 (2021).
     Models from this work merged upstream into the <a href="https://rootmodels.gitlab.io/">OpenSimRoot</a> open-source plant root simulation framework; contributing branching-type parameter sets at <a href="https://gitlab.com/G.Daniel/RiceRoot">gitlab.com/G.Daniel/RiceRoot</a>.
   </p>
 
   <p class="pub">
     <a href="https://doi.org/10.1007/s11104-020-04453-z"><em>The contribution of plant traits and soil microbes to phosphorus uptake from low-phosphorus soil in upland rice varieties.</em></a>
-    — Wissuwa M, <strong>González D</strong>, Watts-Williams SJ.
+    Wissuwa M, <strong>González D</strong>, Watts-Williams SJ.
     <em>Plant and Soil</em> 448:523–537 (2020).
   </p>
 </section>
@@ -508,12 +508,12 @@
 <section>
   <h2>now</h2>
   <div class="now">
-    <p class="updated">updated august 2026</p>
+    <p class="updated">updated november 2026</p>
     <ul>
-      <li>Postdoc at Tec de Monterrey × DTU BRIGHT on industrial-strain bioprocess work. Contract ends Dec 2026.</li>
-      <li>Just shipped <a href="https://github.com/GDanielGzz/bio-ml-eval-protocols">bio-ml-eval-protocols</a> — the evaluation standard behind every number on this page, now enforced by a tested package rather than asserted in prose.</li>
+      <li>Postdoc at Tec de Monterrey × DTU BRIGHT on industrial-strain bioprocess work. Contract ends January 2027.</li>
+      <li>Maintaining <a href="https://github.com/GDanielGzz/bio-ml-eval-protocols">bio-ml-eval-protocols</a>, the evaluation checks used for every number on this page, packaged with tests.</li>
       <li>Lead-author manuscript in preparation: constraint-based prediction, a 45&nbsp;°C evolution experiment, and structural analysis converging on the same causal residue.</li>
-      <li>Open to what's next from early 2027 — computational biology, ML and backend engineering, model evaluation and benchmark design. Remote or relocating; no strong geographic preference.</li>
+      <li>Open to new roles from early 2027: computational biology, ML and backend engineering, model evaluation and benchmark design. Remote or relocating; no strong geographic preference.</li>
     </ul>
   </div>
 </section>
@@ -527,7 +527,7 @@
     Ph.D. thesis: quantitative plant-level modeling of phosphorus dynamics in upland rice (University of Tokyo, 2022).
   </p>
   <p>
-    Earlier: Research Assistant at JIRCAS Tsukuba (2017–2025, on-site then remote), Teaching Assistant at the University of Tokyo (2015–2025, on-site then remote), Science &amp; English Teacher at SSH High School in Sendai (2022–2025).
+    Earlier: Research Assistant at JIRCAS Tsukuba (2017–2025, on-site then remote), Teaching Assistant at the University of Tokyo (2015–2017 and 2022–2025), Science &amp; English Teacher at SSH High School in Sendai (2022–2025).
   </p>
   <p class="langs">
     en · es · de (C1) · ja (≈N2–N3) · pt (basic)
@@ -537,15 +537,15 @@
 <section>
   <h2>affiliations</h2>
   <div class="affil-row">
-    <a class="affil" href="https://www.u-tokyo.ac.jp/" title="The University of Tokyo — Ph.D. (2017–2022), M.Sc. (2015–2017), Teaching Assistant (2015–2025)">U-Tokyo</a>
-    <a class="affil" href="https://www.dtu.dk/" title="Technical University of Denmark — current postdoc collaboration on industrial-strain bioprocess work (2025–2026)">DTU</a>
-    <a class="affil" href="https://bright.dtu.dk/" title="DTU BRIGHT — successor to the Novo Nordisk Foundation Center for Biosustainability (closed 31 Dec 2025); joint scale-up and tech-transfer work">DTU BRIGHT</a>
-    <a class="affil" href="https://www.jircas.go.jp/" title="Japan International Research Center for Agricultural Sciences — Research Assistant (2017–2025, on-site then remote)">JIRCAS</a>
-    <a class="affil" href="https://www.fz-juelich.de/" title="Forschungszentrum Jülich — research collaboration">FZJ</a>
-    <a class="affil" href="https://www.irri.org/" title="International Rice Research Institute — research collaboration">IRRI</a>
-    <a class="affil" href="https://www.tohoku.ac.jp/" title="Tohoku University — research collaboration during Sendai years">Tohoku</a>
-    <a class="affil" href="https://tec.mx/" title="Tecnológico de Monterrey — current postdoc, B.Sc. Biotech, B.Sc. Software Engineering, Undergraduate RA">Tec de Monterrey</a>
-    <a class="affil" href="https://www.unir.net/" title="Universidad Internacional de La Rioja — M.Sc. AI &amp; Data Science (2023–2025)">UNIR</a>
+    <a class="affil" href="https://www.u-tokyo.ac.jp/" title="The University of Tokyo: Ph.D. (2017–2022), M.Sc. (2015–2017), Teaching Assistant (2015–2017, 2022–2025)">U-Tokyo</a>
+    <a class="affil" href="https://www.dtu.dk/" title="Technical University of Denmark: current postdoc collaboration on industrial-strain bioprocess work (2025–2027)">DTU</a>
+    <a class="affil" href="https://bright.dtu.dk/" title="DTU BRIGHT: successor to the Novo Nordisk Foundation Center for Biosustainability (closed 31 Dec 2025); joint scale-up and tech-transfer work">DTU BRIGHT</a>
+    <a class="affil" href="https://www.jircas.go.jp/" title="Japan International Research Center for Agricultural Sciences: Research Assistant (2017–2025, on-site then remote)">JIRCAS</a>
+    <a class="affil" href="https://www.fz-juelich.de/" title="Forschungszentrum Jülich: research collaboration">FZJ</a>
+    <a class="affil" href="https://www.irri.org/" title="International Rice Research Institute: research collaboration">IRRI</a>
+    <a class="affil" href="https://www.tohoku.ac.jp/" title="Tohoku University: research collaboration during Sendai years">Tohoku</a>
+    <a class="affil" href="https://tec.mx/" title="Tecnológico de Monterrey: current postdoc, B.Sc. Biotech, B.Sc. Software Engineering, Undergraduate RA">Tec de Monterrey</a>
+    <a class="affil" href="https://www.unir.net/" title="Universidad Internacional de La Rioja: M.Sc. AI &amp; Data Science (2023–2025)">UNIR</a>
   </div>
 </section>
 
